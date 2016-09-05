@@ -7,3 +7,26 @@ Normally, Chucho will attempt to configure itself when the first logger in an ap
 4. If chucho::configuration::allow_default() is true, which is the default, then load the default configuration. The default configuration sets one writer on the root logger that writes to stdout. Its formatter uses the pattern "%d{%H:%M:%S.%q} %-5p %.36c - %m%n".
 
 If you do not wish for automatic configuration to occur, then you may turn it off and set up all loggers using the Chucho API.
+
+So, a basic usage of Chucho might entail the following. You have a program like this:
+
+    #include <chucho/log.hpp>
+
+    int main()
+    {
+        std::shared_ptr<chucho::logger> lgr = chucho::logger::get("my-log");
+        CHUCHO_INFO_STR(lgr, "Hello, World!");
+        return EXIT_SUCCESS;
+    }
+
+And you have a file in the same directory as that program called chucho.yaml:
+
+    - chucho::logger:
+        - name: my-log
+        - chucho::cout_writer:
+            - chucho::pattern_formatter:
+                - pattern: '%p %c %m%n' # Quotes are needed to avoid YAML eating the % as directive indicators
+
+When you execute the program, you will see:
+
+    INFO my-log Hello, World!
