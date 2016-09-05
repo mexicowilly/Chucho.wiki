@@ -160,3 +160,13 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | port | The port on which the server is listening |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
+
+### chucho::windows_event_log_writer
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | source | The name of the log source |
+| | log | The name of the log, which need not be present if the Registry is prepared outside of Chucho |
+| | host | The host to which to write events, which can be omitted for the local host |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
