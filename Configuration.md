@@ -35,7 +35,7 @@ When you execute the program, you will see:
 
 ### YAML
 
-Chucho configuration files can be in [YAML](www.yaml.org) format. Here is a simple example, which shows the default configuration that is used in the absence of a configuration file and only if chucho::configuration::allow_default() is true. Note that the name of the "root logger" is an empty piece of text.
+Chucho configuration files can be in [YAML](http://www.yaml.org) format. Here is a simple example, which shows the default configuration that is used in the absence of a configuration file and only if chucho::configuration::allow_default() is true. Note that the name of the "root logger" is an empty piece of text.
 
     - chucho::logger:
         - name: '' # The root logger's name is empty
