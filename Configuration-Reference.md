@@ -48,6 +48,31 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group | |
 | | Any number of objects from the filters group | |
 
+**chucho::db2_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | database | The DB2 database |
+| X | user | The user |
+| X | password | The password |
+| X | Any object from the formatters group | |
+| | Any number of objects from the filters group | |
+
+**chucho::email_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | from | The email address of the sender |
+| X | to | The email address of the recipient |
+| X | host | The host from which to send the email |
+| | port | The port to which to connect. Default is 25. |
+| X | subject | The subject line of the email |
+| | user | The user name for authentication |
+| | password | The password |
+| X | connection_type | The type of connection, clear, ssl or starttls |
+| | buffer_size | The size of the maximum number of events to send. Default is 256. |
+
+
 **chucho::file_writer**
 
 | Req | Key | Description |
@@ -57,3 +82,8 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | on_start | Append or truncate. Default is append. |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
+
+**chucho::mysql_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
