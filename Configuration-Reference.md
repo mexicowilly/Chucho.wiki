@@ -87,3 +87,58 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 | Req | Key | Description |
 | :---: | --- | --- |
+| X | host | The host of the MySQL server |
+| X | user | The user name |
+| X | password | The password |
+| X | database | The name of the database |
+| | port | The port. Default is 3306. |
+| | discard_threshold | A level indicating at what point to discard events once the queue reaches 80% capacity. Can be one of trace, debug, info, warn, error or fatal. Default is info. |
+| | flush_on_destruct | Whether to flush any queued elements when the writer is destroyed. True or false. |
+| | queue_capacity | The number of events that can be queued at a time. Default is 256. |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
+
+**chucho::named_pipe_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | name | The name of the pipe |
+| | flush | Whether to flush after every write. Default is true. |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
+
+**chucho::pipe_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| | flush | Whether to flush after every write. Default is true. |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
+
+**chucho::postgres_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | uri | The URI of the PostgresSQL database |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
+
+**chucho::remote_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | host | The host running the chuchod server |
+| | port | The port on which the host is listening. Default is 21012. |
+| | unsent_cache_max | The number of unsent events to cache. Default is 1000. |
+
+**chucho::rolling_file_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| ? | file_name | The name of the file. If the file roller does not set the active file name, then this field is required. |
+| | flush | Whether to flush the file after every write. Default is true. |
+| | on_start | Append or truncate. Default is append. |
+| X | Any object from the file rollers group |
+| ? | Any object from the file roll triggers group. If the file roller is not also a file roll trigger, then this field is required. |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
