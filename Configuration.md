@@ -71,3 +71,18 @@ In order for Chucho to be able to read config file format files, it must be buil
     chucho.formatter.pat = chucho::pattern_formatter
     chucho.formatter.pat.pattern = %p %c %m%n
 
+### Log4cplus
+
+Chucho can be built with the ability to read log4cplus configuration files by passing LOG4CPLUS_CONFIG=ON on the CMake command line (See the file BuildOptions.cmake). Support for log4cplus files is intended to aid in migration. So, if you already have code reading log4cplus configuration files, you may painlessly switch to Chucho without having to rewrite the configurations.
+
+## User-defined Types
+
+User-defined types may appear in the configuration file. In order to create a type that you can configure, you have to do a few things. First, the type that will appear in the configuration file must inherit from chucho::configurable. If you are creating a custom writer, for example, it will already inherit from chucho::writer, so it will be set to be configurable already. Next, you must create two accompanying types to go along with your new configurable: a memento and a factory, which are inherited from chucho::memento and chucho::configurable_factory respectively.
+
+The factory does two things: it creates the memento and it creates the configurable. The job of the memento is to build up information about the object as the configuration is read. Then, the factory uses the information in the memento to create the actual object when its section of the configuration file is done being read. Please refer to the existing Chucho mementos and factories for examples of how this is actually done.
+
+If you are creating a custom writer, please have your factory inherit from chucho::writer_factory and your memento inherit from chucho::writer_memento. The writer_memento already has code for handling the formatter and the filters, as does the factory.
+
+Finally, at run time, you must call chucho::configurator::add_configurable_factory() before configuration occurs. This makes your classes available to the configuration mechanism.
+
+Please don't give your configurable a name that is already in use. The names of all predefined Chucho configurables begin with the prefix "chucho::". Thank you.
