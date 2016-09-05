@@ -170,3 +170,14 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | host | The host to which to write events, which can be omitted for the local host |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
+
+### chucho::zeromq_writer
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | endpoint | The ZeroMQ endpoint |
+| | prefix | A message prefix, which can be used as a queue topic |
+| X | Any object from the formatters group |
+| X | Any object from the serializers group |
+| | Any object from the compressors group |
+| | Any number of objects from the filters group |
