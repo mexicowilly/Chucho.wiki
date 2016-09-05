@@ -2,7 +2,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 ## Logger
 
-**chucho::logger**
+### chucho::logger
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -13,7 +13,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 ## Writers
 
-**chucho::activemq_writer**
+### chucho::activemq_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -25,7 +25,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | Any object from the compressors group |
 | | Any number of objects from the filters group |
 
-**chucho::async_writer**
+### chucho::async_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -34,21 +34,21 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | queue_capacity | The number of events that can be queued at a time. Default is 256. |
 | X | Any object from the writers group | |
 
-**chucho::cerr_writer**
+### chucho::cerr_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | Any object from the formatters group | |
 | | Any number of objects from the filters group | |
 
-**chucho::cout_writer**
+### chucho::cout_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | Any object from the formatters group | |
 | | Any number of objects from the filters group | |
 
-**chucho::db2_writer**
+### chucho::db2_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -58,7 +58,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group | |
 | | Any number of objects from the filters group | |
 
-**chucho::email_writer**
+### chucho::email_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -73,7 +73,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | buffer_size | The size of the maximum number of events to send. Default is 256. |
 
 
-**chucho::file_writer**
+### chucho::file_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -83,7 +83,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
-**chucho::mysql_writer**
+### chucho::mysql_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -98,7 +98,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
-**chucho::named_pipe_writer**
+### chucho::named_pipe_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -107,7 +107,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
-**chucho::pipe_writer**
+### chucho::pipe_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -115,7 +115,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
-**chucho::postgres_writer**
+### chucho::postgres_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -123,7 +123,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
-**chucho::remote_writer**
+### chucho::remote_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -131,7 +131,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | port | The port on which the host is listening. Default is 21012. |
 | | unsent_cache_max | The number of unsent events to cache. Default is 1000. |
 
-**chucho::rolling_file_writer**
+### chucho::rolling_file_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
@@ -143,10 +143,20 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
-**chucho::sqlite_writer**
+### chucho::sqlite_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | file_name | The name of the database file |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
+
+### chucho::syslog_writer
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | facility | The syslog facility. Can be one of kern, user, mail, daemon, auth, syslog, lpr, news, uucp, cron, authpriv, ftp, local0, local1, local2, local3, local4, local5, local6, or local7. |
+| | host | The host, which can be omitted if writing to the local host |
+| | port | The port on which the server is listening |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
