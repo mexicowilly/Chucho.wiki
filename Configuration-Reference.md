@@ -23,6 +23,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | X | Any object from the serializers group |
 | | Any object from the compressors group |
+| | Any number of objects from the filters group |
 
 **chucho::async_writer**
 
@@ -32,3 +33,27 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | flush_on_destruct | Whether to flush any queued elements when the writer is destroyed. True or false. |
 | | queue_capacity | The number of events that can be queued at a time. Default is 256. |
 | X | Any object from the writers group | |
+
+**chucho::cerr_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | Any object from the formatters group | |
+| | Any number of objects from the filters group | |
+
+**chucho::cout_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | Any object from the formatters group | |
+| | Any number of objects from the filters group | |
+
+**chucho::file_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | file_name | The name of the file |
+| | flush | Whether to flush the file after every write. True or false. |
+| | on_start | Append or truncate. Default is append. |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
