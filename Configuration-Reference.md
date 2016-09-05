@@ -142,3 +142,11 @@ These are the keys and values that are accepted in the Chucho configuration file
 | ? | Any object from the file roll triggers group. If the file roller is not also a file roll trigger, then this field is required. |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
+
+**chucho::sqlite_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | file_name | The name of the database file |
+| X | Any object from the formatters group |
+| | Any number of objects from the filters group | |
