@@ -5,10 +5,21 @@ These are the keys and values that are accepted in the Chucho configuration file
 **chucho::logger**
 
 | Req | Key | Description |
-| --- | --- | --- |
+| :---: | --- | --- |
 | X | name | The name of the logger |
 | | level | The log level, one of trace, debug, info, warn, error, or off |
 | | writes_to_ancestors | Whether to write to parent loggers. True or false. |
 | X | Any number of objects from the writers group | |
 
 ## Writers
+
+**chucho::activemq_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | broker | The ActiveMQ broker to which to connect |
+| X | topic_or_queue | The topic or queue |
+| X | consumer_type | Either topic or queue |
+| X | Any object from the formatters group |
+| X | Any object from the serializers group |
+| | Any object from the compressors group |
