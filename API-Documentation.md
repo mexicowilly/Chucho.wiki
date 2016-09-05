@@ -1,4 +1,4 @@
-[Version 1.9](http://www.chucho-log.org/release-1.9)
+[Version 1.9](http://www.chucho-log.org/release-1.9){:target="_blank"}
 
 [Version 1.8](http://www.chucho-log.org/release-1.8)
 
