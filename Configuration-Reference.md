@@ -7,7 +7,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | name | The name of the logger |
-| | level | The log level, one of trace, debug, info, warn, error, or off |
+| | level | The log level, one of trace, debug, info, warn, error, fatal or off |
 | | writes_to_ancestors | Whether to write to parent loggers. True or false. |
 | X | Any number of objects from the writers group | |
 
@@ -23,3 +23,12 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | X | Any object from the serializers group |
 | | Any object from the compressors group |
+
+**chucho::async_writer**
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| | discard_threshold | A level indicating at what point to discard events once the queue reaches 80% capacity. Can be one of trace, debug, info, warn, error or fatal. Default is info. |
+| | flush_on_destruct | Whether to flush any queued elements when the writer is destroyed. True or false. |
+| | queue_capacity | The number of events that can be queued at a time. Default is 256. |
+| X | Any object from the writers group | |
