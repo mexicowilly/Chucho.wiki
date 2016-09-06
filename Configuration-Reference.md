@@ -194,7 +194,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 ### chucho::duplicate_message_filter
 
-<Takes no parameters>
+Takes no parameters.
 
 ### chucho::level_filter
 
@@ -280,7 +280,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 ### chucho::noop_compressor
 
-<Takes no parameters>
+Takes no parameters.
 
 ### chucho::zlib_compressor
 
@@ -292,8 +292,8 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 ### chucho::formatted_message_serializer
 
-<Takes no parameters>
+Takes no parameters.
 
 ### chucho::protobuf_serializer
 
-<Takes no parameters>
+Takes no parameters.
