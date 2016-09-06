@@ -181,3 +181,97 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the serializers group |
 | | Any object from the compressors group |
 | | Any number of objects from the filters group |
+
+## Formatters
+
+### chucho::pattern_formatter
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | pattern | The formatting pattern |
+
+## Filters
+
+### chucho::duplicate_message_filter
+
+<Takes no parameters>
+
+### chucho::level_filter
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | level | The level, one of trace, debug, info, warn, error, or fatal |
+| X | on_match | What to do if the level matches, one of deny, neutral or accept |
+| | on_mismatch | What to do if the level does not match, one of deny, neutral or accept |
+
+### chucho::level_threshold_filter
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | level | The level, one of trace, debug, info, warn, error, or fatal |
+
+### chucho::ruby_evaluator_filter
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | expression | A Ruby expression that will evaluate the log event. Please refer to the API documentation to see what global variables are available to the expression that correspond to fields in the log event. |
+
+## File Rollers
+
+### chucho::numbered_file_roller
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | max_index | The maximum index for numbered file rolling. Must be greater than or equal to the min_index. |
+| | min_index | The minimum index. Default is 1. |
+| | Any object from the file compressors group |
+
+### chucho::sliding_numbered_file_roller
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | max_count | The maximum number of files that can exist at a time, which must be greater than zero. |
+| | min_index | The minimum index at which to start counting. Default is 1. |
+| | Any object from the file compressors group |
+
+### chucho::time_file_roller
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | file_name_pattern | The file name pattern that contains a date specification |
+| X | max_history | The maximum number of rolled files to keep |
+| | Any object from the file compressors group |
+
+## File Roll Triggers
+
+### chucho::interval_file_roll_trigger
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | every | Indicator of what the trigger interval is. The format is `every <count> <period>`, where count is a number and period is one of minutes, hours, days, weeks, or months.
+
+### chucho::size_file_roll_trigger
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | max_size | The maximum size of a log file. This can be expressed with a case-insensitive suffix of k<b>, m<b> or g<b> to indicate kilobytes, megabytes or gigabytes. |
+
+## File Compressors
+
+### chucho::bzip2_file_compressor
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | min_index | The index at which to start compressing |
+
+### chucho::gzip_file_compressor
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | min_index | The index at which to start compressing |
+
+### chucho::zip_file_compressor
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | min_index | The index at which to start compressing |
