@@ -275,3 +275,25 @@ These are the keys and values that are accepted in the Chucho configuration file
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | min_index | The index at which to start compressing |
+
+## Compressors
+
+### chucho::noop_compressor
+
+<Takes no parameters>
+
+### chucho::zlib_compressor
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| | compression_level | The compression level, which must be in the range `[0, 9]`. |
+
+## Serializers
+
+### chucho::formatted_message_serializer
+
+<Takes no parameters>
+
+### chucho::protobuf_serializer
+
+<Takes no parameters>
