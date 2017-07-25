@@ -123,6 +123,18 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
+### chucho::rabbitmq_writer
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | url | The URL of the RabbitMQ instance |
+| X | exchange | The exchange to which to publish |
+| | routing_key | The routing key |
+| X | Any object from the formatters group |
+| X | Any object from the serializers group |
+| | Any object from the compressors group |
+| | Any number of objects from the filters group | |
+
 ### chucho::remote_writer
 
 | Req | Key | Description |
@@ -289,6 +301,10 @@ Takes no parameters.
 | | compression_level | The compression level, which must be in the range `[0, 9]`. |
 
 ## Serializers
+
+### chucho::capn_proto_serializer
+
+Takes no parameters.
 
 ### chucho::formatted_message_serializer
 
