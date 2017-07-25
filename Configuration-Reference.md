@@ -71,7 +71,9 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | password | The password |
 | X | connection_type | The type of connection, clear, ssl or starttls |
 | | buffer_size | The size of the maximum number of events to send. Default is 256. |
-
+| X | Any object from the formatters group |
+| X | Any object from the email triggers group |
+| | Any number of objects from the filters group | |
 
 ### chucho::file_writer
 
@@ -287,6 +289,14 @@ Takes no parameters.
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | min_index | The index at which to start compressing |
+
+## Email Triggers
+
+### chucho::level_threshold_email_trigger
+
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | level | The level at which events should be emailed |
 
 ## Compressors
 
