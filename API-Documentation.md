@@ -1,3 +1,5 @@
+[Version 1.11](http://www.chucho-log.org/release-1.11)
+
 [Version 1.10](http://www.chucho-log.org/release-1.10)
 
 [Version 1.9](http://www.chucho-log.org/release-1.9)
