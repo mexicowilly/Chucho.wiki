@@ -1,4 +1,4 @@
-These are the keys and values that are accepted in the Chucho configuration file. This document is not intended as a reference for the objects themselves. Please refer to the [Chucho API documentation](API Reference) for more information.
+These are the keys and values that are accepted in the Chucho configuration file. This document is not intended as a reference for the objects themselves. Please refer to the [[Chucho API documentation|API Documentation]] for more information.
 
 ## Logger
 
@@ -20,6 +20,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | broker | The ActiveMQ broker to which to connect |
 | X | topic_or_queue | The topic or queue |
 | X | consumer_type | Either topic or queue |
+| | name | The name of the writer
 | X | Any object from the formatters group |
 | X | Any object from the serializers group |
 | | Any object from the compressors group |
@@ -29,15 +30,28 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 | Req | Key | Description |
 | :---: | --- | --- |
-| | discard_threshold | A level indicating at what point to discard events once the queue reaches 80% capacity. Can be one of trace, debug, info, warn, error or fatal. Default is info. |
-| | flush_on_destruct | Whether to flush any queued elements when the writer is destroyed. True or false. |
-| | queue_capacity | The number of events that can be queued at a time. Default is 256. |
+| | chunk_size | The size in bytes of a chunk in the cache |
+| | max_chunks | The maximum number of chunks of data that can be stored in the cache |
+| | flush_on_destruct | Whether the cache should be emptied on destruction. Default is true. |
+| | name | The name of the writer | |
 | X | Any object from the writers group | |
 
 ### chucho::cerr_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
+| | name | The name of the writer | |
+| X | Any object from the formatters group | |
+| | Any number of objects from the filters group | |
+
+### chucho::cloudwatch_writer
+| Req | Key | Description |
+| :---: | --- | --- |
+| X | log_group | The AWS Cloudwatch log group |
+| X | log_stream | The AWS Cloudwatch log stream |
+| | region | The region |
+| | batch_size | The number of events to send at a time |
+| | name | The name of the writer | |
 | X | Any object from the formatters group | |
 | | Any number of objects from the filters group | |
 
@@ -45,16 +59,16 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 | Req | Key | Description |
 | :---: | --- | --- |
+| | name | The name of the writer | |
 | X | Any object from the formatters group | |
 | | Any number of objects from the filters group | |
 
-### chucho::db2_writer
+### chucho::database_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
-| X | database | The DB2 database |
-| X | user | The user |
-| X | password | The password |
+| X | connection | The connection text |
+| | name | The name of the writer | |
 | X | Any object from the formatters group | |
 | | Any number of objects from the filters group | |
 
@@ -71,6 +85,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | password | The password |
 | X | connection_type | The type of connection, clear, ssl or starttls |
 | | buffer_size | The size of the maximum number of events to send. Default is 256. |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | X | Any object from the email triggers group |
 | | Any number of objects from the filters group | |
@@ -82,21 +97,16 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | file_name | The name of the file |
 | | flush | Whether to flush the file after every write. True or false. |
 | | on_start | Append or truncate. Default is append. |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
-### chucho::mysql_writer
+### chucho::loggly_writer
 
 | Req | Key | Description |
 | :---: | --- | --- |
-| X | host | The host of the MySQL server |
-| X | user | The user name |
-| X | password | The password |
-| X | database | The name of the database |
-| | port | The port. Default is 3306. |
-| | discard_threshold | A level indicating at what point to discard events once the queue reaches 80% capacity. Can be one of trace, debug, info, warn, error or fatal. Default is info. |
-| | flush_on_destruct | Whether to flush any queued elements when the writer is destroyed. True or false. |
-| | queue_capacity | The number of events that can be queued at a time. Default is 256. |
+| X | token | The Loggly token identifying the account |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
@@ -106,6 +116,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | :---: | --- | --- |
 | X | name | The name of the pipe |
 | | flush | Whether to flush after every write. Default is true. |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
@@ -114,14 +125,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | Req | Key | Description |
 | :---: | --- | --- |
 | | flush | Whether to flush after every write. Default is true. |
-| X | Any object from the formatters group |
-| | Any number of objects from the filters group | |
-
-### chucho::postgres_writer
-
-| Req | Key | Description |
-| :---: | --- | --- |
-| X | uri | The URI of the PostgresSQL database |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
@@ -132,18 +136,11 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | url | The URL of the RabbitMQ instance |
 | X | exchange | The exchange to which to publish |
 | | routing_key | The routing key |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | X | Any object from the serializers group |
 | | Any object from the compressors group |
 | | Any number of objects from the filters group | |
-
-### chucho::remote_writer
-
-| Req | Key | Description |
-| :---: | --- | --- |
-| X | host | The host running the chuchod server |
-| | port | The port on which the host is listening. Default is 21012. |
-| | unsent_cache_max | The number of unsent events to cache. Default is 1000. |
 
 ### chucho::rolling_file_writer
 
@@ -154,14 +151,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | | on_start | Append or truncate. Default is append. |
 | X | Any object from the file rollers group |
 | ? | Any object from the file roll triggers group. If the file roller is not also a file roll trigger, then this field is required. |
-| X | Any object from the formatters group |
-| | Any number of objects from the filters group | |
-
-### chucho::sqlite_writer
-
-| Req | Key | Description |
-| :---: | --- | --- |
-| X | file_name | The name of the database file |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
@@ -172,6 +162,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | facility | The syslog facility. Can be one of kern, user, mail, daemon, auth, syslog, lpr, news, uucp, cron, authpriv, ftp, local0, local1, local2, local3, local4, local5, local6, or local7. |
 | | host | The host, which can be omitted if writing to the local host |
 | | port | The port on which the server is listening |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
@@ -182,6 +173,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | X | source | The name of the log source |
 | | log | The name of the log, which need not be present if the Registry is prepared outside of Chucho |
 | | host | The host to which to write events, which can be omitted for the local host |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | | Any number of objects from the filters group | |
 
@@ -191,6 +183,7 @@ These are the keys and values that are accepted in the Chucho configuration file
 | :---: | --- | --- |
 | X | endpoint | The ZeroMQ endpoint |
 | | prefix | A message prefix, which can be used as a queue topic |
+| | name | The name of the writer | |
 | X | Any object from the formatters group |
 | X | Any object from the serializers group |
 | | Any object from the compressors group |
