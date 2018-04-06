@@ -201,7 +201,9 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 ### chucho::duplicate_message_filter
 
-Takes no parameters.
+| Req | Key | Description |
+| :---: | --- | --- |
+| | name | The name of the filter | |
 
 ### chucho::level_filter
 
@@ -210,18 +212,21 @@ Takes no parameters.
 | X | level | The level, one of trace, debug, info, warn, error, or fatal |
 | X | on_match | What to do if the level matches, one of deny, neutral or accept |
 | | on_mismatch | What to do if the level does not match, one of deny, neutral or accept |
+| | name | The name of the filter | |
 
 ### chucho::level_threshold_filter
 
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | level | The level, one of trace, debug, info, warn, error, or fatal |
+| | name | The name of the filter | |
 
 ### chucho::ruby_evaluator_filter
 
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | expression | A Ruby expression that will evaluate the log event. Please refer to the API documentation to see what global variables are available to the expression that correspond to fields in the log event. |
+| | name | The name of the filter | |
 
 ## File Rollers
 
