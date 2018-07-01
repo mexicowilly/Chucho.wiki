@@ -191,6 +191,15 @@ These are the keys and values that are accepted in the Chucho configuration file
 
 ## Formatters
 
+### chucho::json_formatter
+
+| Req | Key | Description |
+| :---: | --- | --- |
+|  | excluded_fields | The fields to exclude (default none): diagnostic_context, file_name, function_name, host_name, level, line_number, logger, marker, message, process_id, thread, or timestamp |
+|  | included_fields | The fields to include (default all): diagnostic_context, file_name, function_name, host_name, level, line_number, logger, marker, message, process_id, thread, or timestamp |
+|  | style | The style of output (default compact): compact or pretty |
+|  | time_zone | The time zone (default local): local or utc |
+
 ### chucho::pattern_formatter
 
 | Req | Key | Description |
@@ -261,6 +270,10 @@ These are the keys and values that are accepted in the Chucho configuration file
 | Req | Key | Description |
 | :---: | --- | --- |
 | X | every | Indicator of what the trigger interval is. The format is `every <count> <period>`, where count is a number and period is one of minutes, hours, days, weeks, or months.
+
+### chucho::on_start_file_roll_trigger
+
+Takes no parameters.
 
 ### chucho::size_file_roll_trigger
 
