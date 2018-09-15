@@ -1,3 +1,5 @@
+[Version 2.4](http://www.chucho-log.org/release-2.4)
+
 [Version 2.3](http://www.chucho-log.org/release-2.3)
 
 [Version 2.2](http://www.chucho-log.org/release-2.1)
