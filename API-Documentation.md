@@ -1,4 +1,4 @@
-[Version 2.6](http://www.chucho-log.org/release-2.7)
+[Version 2.7](http://www.chucho-log.org/release-2.7)
 
 [Version 2.6](http://www.chucho-log.org/release-2.6)
 
