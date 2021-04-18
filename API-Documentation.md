@@ -2,7 +2,7 @@
 
 [Version 2.6](https://bit.ly/2P3mWlE)
 
-[Version 2.5](http://www.chucho-log.org/release-2.5)
+[Version 2.5](https://bit.ly/32pcmbF)
 
 [Version 2.4](http://www.chucho-log.org/release-2.4)
 
