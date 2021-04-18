@@ -6,7 +6,7 @@
 
 [Version 2.4](https://bit.ly/2P081sr)
 
-[Version 2.3](http://www.chucho-log.org/release-2.3)
+[Version 2.3](https://bit.ly/32DkEwR)
 
 [Version 2.2](http://www.chucho-log.org/release-2.1)
 
