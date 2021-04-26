@@ -1,3 +1,5 @@
+[Version 2.8](https://bit.ly/3aFVaDa)
+
 [Version 2.7](https://bit.ly/32Dg3e5)
 
 [Version 2.6](https://bit.ly/2P3mWlE)
